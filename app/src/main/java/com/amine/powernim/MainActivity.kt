@@ -251,9 +251,9 @@ fun EqualizerPanel(equalizer: Equalizer, modifier: Modifier = Modifier) {
         Text("Equalizer", color = Color.White, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         bands.forEach { band ->
-            val freqKhz = equalizer.getCenterFreq(band) / 1000
+            val freqKhz = equalizer.getCenterFreq(band.toShort()) / 1000
             var level by remember(band) {
-                mutableFloatStateOf(equalizer.getBandLevel(band).toFloat())
+            mutableFloatStateOf(equalizer.getBandLevel(band.toShort()).toFloat())
             }
             Text("$freqKhz Hz", color = Color(0xFFB8BDD0), style = MaterialTheme.typography.bodySmall)
             Slider(
